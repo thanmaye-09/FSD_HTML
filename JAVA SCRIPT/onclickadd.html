@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>add numbers</title>
+</head>
+<body>
+    <h2> two numbers</h2>
+    <input type="number" id="num1" placeholder="Enter a num1">
+        <input type="number" id="num2" placeholder="Enter a num2">
+<button onclick="addnumber()">Add</button>
+<button onclick="mulnumber()">mul</button>
+<button onclick="subnumber()">sub</button>
+
+    <br/> <br/r>
+    <h3 id ="result"></h3>
+    <script>
+        function addnumber()
+        {
+        let a=Number(document.getElementById("num1").value);
+        let b=Number(document.getElementById("num2").value);
+        let sum=a+b;
+        document.getElementById("result").innerHTML="Addition ="+sum;
+                    }    
+        function mulnumber()
+                    {
+        let a=Number(document.getElementById("num1").value);
+        let b=Number(document.getElementById("num2").value);
+        let product=a*b;
+                document.getElementById("result").innerHTML="Multiplication ="+product;
+
+                    } 
+                    function subnumber()
+                    {
+        let a=Number(document.getElementById("num1").value);
+        let b=Number(document.getElementById("num2").value);
+        let product=a-b;
+                document.getElementById("result").innerHTML="Multiplication ="+sub;
+                    }
+
+                           </script>
+</body>
+</html>

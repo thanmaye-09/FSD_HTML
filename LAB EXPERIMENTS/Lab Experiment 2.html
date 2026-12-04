@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Patient Appointment Website</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f2f7f8;
+            color: #222;
+        }
+
+        header {
+            background-color: #087f8c;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        nav {
+            background-color: #05545c;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            text-decoration: underline;
+            color: yellow;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        section, article, aside {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: #087f8c;
+        }
+
+        .doctor {
+            background-color: #e8f5f6;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 5px solid #087f8c;
+        }
+
+        form {
+            max-width: 600px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #777;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        fieldset {
+            margin-top: 15px;
+            border: 1px solid #888;
+            padding: 15px;
+        }
+
+        fieldset label {
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        input[type="radio"] {
+            width: auto;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover,
+        button:focus {
+            background-color: #05545c;
+        }
+
+        :focus-visible {
+            outline: 3px solid orange;
+            outline-offset: 3px;
+        }
+
+        footer {
+            background-color: #05545c;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>ABC Multi-Speciality Hospital</h1>
+        <p>Your Health Is Our Priority</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#appointment">Book Appointment</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HOME SECTION -->
+        <section id="home">
+            <h2>Welcome to Our Hospital</h2>
+            <p>
+                ABC Multi-Speciality Hospital provides quality
+                healthcare services with experienced doctors
+                and modern medical facilities.
+            </p>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services">
+            <h2>Our Hospital Services</h2>
+
+            <article>
+                <h3>Cardiology</h3>
+                <p>Advanced heart care and cardiac treatment.</p>
+            </article>
+
+            <article>
+                <h3>Neurology</h3>
+                <p>Diagnosis and treatment of brain and nerve disorders.</p>
+            </article>
+
+            <article>
+                <h3>Orthopedics</h3>
+                <p>Bone, joint and muscle treatment services.</p>
+            </article>
+
+            <article>
+                <h3>General Medicine</h3>
+                <p>General health checkups and medical consultations.</p>
+            </article>
+        </section>
+
+        <!-- DOCTORS SECTION -->
+        <section id="doctors">
+            <h2>Our Doctors</h2>
+
+            <article class="doctor">
+                <h3>Dr. Ravi Kumar</h3>
+                <p>Specialization: Cardiologist</p>
+                <p>Experience: 10 Years</p>
+            </article>
+
+            <article class="doctor">
+                <h3>Dr. Priya Sharma</h3>
+                <p>Specialization: Neurologist</p>
+                <p>Experience: 8 Years</p>
+            </article>
+
+            <article class="doctor">
+                <h3>Dr. Arjun Rao</h3>
+                <p>Specialization: Orthopedic</p>
+                <p>Experience: 12 Years</p>
+            </article>
+        </section>
+
+        <!-- ASIDE -->
+        <aside>
+            <h2>Important Instructions</h2>
+            <ul>
+                <li>Book your appointment in advance.</li>
+                <li>Bring your hospital ID or identity proof.</li>
+                <li>Arrive 15 minutes before your appointment.</li>
+            </ul>
+        </aside>
+
+        <!-- APPOINTMENT FORM -->
+        <section id="appointment">
+
+            <h2>Patient Appointment Form</h2>
+
+            <form action="#" method="post">
+
+                <label for="patientName">Patient Name:</label>
+                <input type="text"
+                       id="patientName"
+                       name="patientName"
+                       placeholder="Enter patient name"
+                       required
+                       minlength="3">
+
+                <label for="email">Email Address:</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="Enter email address"
+                       required>
+
+                <label for="phone">Phone Number:</label>
+                <input type="tel"
+                       id="phone"
+                       name="phone"
+                       placeholder="Enter 10-digit phone number"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       required>
+
+                <label for="age">Age:</label>
+                <input type="number"
+                       id="age"
+                       name="age"
+                       min="1"
+                       max="120"
+                       required>
+
+                <label for="gender">Gender:</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="department">Select Department:</label>
+                <select id="department" name="department" required>
+                    <option value="">Select Department</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Neurology">Neurology</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                    <option value="General Medicine">General Medicine</option>
+                </select>
+
+                <label for="doctor">Select Doctor:</label>
+                <select id="doctor" name="doctor" required>
+                    <option value="">Select Doctor</option>
+                    <option value="Dr. Ravi Kumar">Dr. Ravi Kumar</option>
+                    <option value="Dr. Priya Sharma">Dr. Priya Sharma</option>
+                    <option value="Dr. Arjun Rao">Dr. Arjun Rao</option>
+                </select>
+
+                <label for="date">Appointment Date:</label>
+                <input type="date"
+                       id="date"
+                       name="appointmentDate"
+                       min="2026-11-20"
+                       required>
+
+                <label for="time">Appointment Time:</label>
+                <input type="time"
+                       id="time"
+                       name="appointmentTime"
+                       required>
+
+                <fieldset>
+                    <legend>Appointment Type:</legend>
+
+                    <label>
+                        <input type="radio"
+                               name="appointmentType"
+                               value="New Visit"
+                               required>
+                        New Visit
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="appointmentType"
+                               value="Follow-up">
+                        Follow-up
+                    </label>
+                </fieldset>
+
+                <label for="message">Health Problem / Message:</label>
+                <textarea id="message"
+                          name="message"
+                          rows="4"
+                          placeholder="Briefly describe your problem"></textarea>
+
+                <button type="submit">Book Appointment</button>
+
+                <button type="reset">Clear Form</button>
+
+            </form>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Address: ABC Hospital, Hyderabad, India</p>
+            <p>Email: abchospital@example.com</p>
+            <p>Phone: 9876543210</p>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 ABC Multi-Speciality Hospital.</p>
+        <p>All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Restaurant Discovery</title>
+
+    <style>
+        /* 1. Basic styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 2. Header using Flexbox */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 18px 5%;
+            background-color: white;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .logo {
+            color: #e63946;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .navbar a {
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            color: #e63946;
+        }
+
+        /* 3. Hero section */
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #fff0e6;
+        }
+
+        .hero h1 {
+            font-size: clamp(26px, 5vw, 42px);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box input {
+            width: min(100%, 350px);
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            background-color: #e63946;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* 4. Main content */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        /* 5. Food categories using Flexbox */
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .category {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            box-shadow: 0 2px 6px #ddd;
+            cursor: pointer;
+        }
+
+        .category:hover {
+            background-color: #e63946;
+            color: white;
+        }
+
+        /* 6. Restaurant cards using CSS Grid */
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        /* Container query setup */
+        .restaurant-wrapper {
+            container-type: inline-size;
+        }
+
+        .restaurant-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px #ddd;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 18px #ccc;
+        }
+
+        .restaurant-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 18px;
+        }
+
+        .card-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .rating {
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        .order-btn {
+            display: inline-block;
+            background-color: #e63946;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+
+        .order-btn:hover {
+            background-color: #c1121f;
+        }
+
+        /* 7. Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #222;
+            color: white;
+            margin-top: 40px;
+        }
+
+        /* 8. Tablet responsive layout */
+        @media (min-width: 600px) {
+            .restaurant-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                padding: 70px 20px;
+            }
+        }
+
+        /* 9. Desktop responsive layout */
+        @media (min-width: 900px) {
+            .restaurant-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .header {
+                padding: 20px 8%;
+            }
+        }
+
+        /* 10. Container query */
+        @container (min-width: 350px) {
+            .restaurant-card img {
+                height: 220px;
+            }
+
+            .card-content {
+                padding: 22px;
+            }
+        }
+
+        /* 11. Small mobile screen */
+        @media (max-width: 400px) {
+            .header {
+                flex-direction: column;
+            }
+
+            .navbar {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .section-title {
+                font-size: 23px;
+            }
+
+            .restaurant-card img {
+                height: 170px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
+    <header class="header">
+        <div class="logo">Foodie</div>
+
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#restaurants">Restaurants</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Discover Delicious Food</h1>
+        <p>Find the best restaurants and order your favorite meals.</p>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search restaurants or food">
+            <button type="button">Search</button>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <!-- Food Categories -->
+        <section id="categories">
+            <h2 class="section-title">Food Categories</h2>
+
+            <div class="categories">
+                <div class="category">🍕 Pizza</div>
+                <div class="category">🍔 Burgers</div>
+                <div class="category">🍜 Biryani</div>
+                <div class="category">🍰 Desserts</div>
+                <div class="category">🥗 Healthy Food</div>
+            </div>
+        </section>
+
+        <!-- Restaurant Listing -->
+        <section id="restaurants">
+            <h2 class="section-title">Popular Restaurants</h2>
+
+            <div class="restaurant-grid">
+
+                <div class="restaurant-wrapper">
+                    <article class="restaurant-card">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600"
+                             alt="Freshly baked pizza">
+                        <div class="card-content">
+                            <h3>Pizza Palace</h3>
+                            <p>Italian • Pizza • Fast Food</p>
+                            <p class="rating">★ 4.5 | 25-30 mins</p>
+                            <a href="#contact" class="order-btn">Order Now</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="restaurant-wrapper">
+                    <article class="restaurant-card">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+                             alt="Delicious cheeseburger">
+                        <div class="card-content">
+                            <h3>Burger House</h3>
+                            <p>Burgers • American • Fast Food</p>
+                            <p class="rating">★ 4.3 | 20-25 mins</p>
+                            <a href="#contact" class="order-btn">Order Now</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="restaurant-wrapper">
+                    <article class="restaurant-card">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600"
+                             alt="Traditional chicken biryani">
+                        <div class="card-content">
+                            <h3>Biryani Corner</h3>
+                            <p>Indian • Biryani • Spicy</p>
+                            <p class="rating">★ 4.7 | 30-35 mins</p>
+                            <a href="#contact" class="order-btn">Order Now</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="restaurant-wrapper">
+                    <article class="restaurant-card">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600"
+                             alt="Restaurant dining area">
+                        <div class="card-content">
+                            <h3>Spice Garden</h3>
+                            <p>Indian • Vegetarian • Meals</p>
+                            <p class="rating">★ 4.4 | 25-30 mins</p>
+                            <a href="#contact" class="order-btn">Order Now</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="restaurant-wrapper">
+                    <article class="restaurant-card">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600"
+                             alt="Ice cream dessert">
+                        <div class="card-content">
+                            <h3>Sweet Treats</h3>
+                            <p>Desserts • Ice Cream • Cakes</p>
+                            <p class="rating">★ 4.6 | 15-20 mins</p>
+                            <a href="#contact" class="order-btn">Order Now</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="restaurant-wrapper">
+                    <article class="restaurant-card">
+                        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600"
+                             alt="Fresh and healthy salad">
+                        <div class="card-content">
+                            <h3>Healthy Bites</h3>
+                            <p>Healthy • Salads • Fresh Food</p>
+                            <p class="rating">★ 4.2 | 20-25 mins</p>
+                            <a href="#contact" class="order-btn">Order Now</a>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>© 2026 Foodie Restaurant Discovery Website</p>
+        <p>Made with HTML, CSS Grid and Flexbox</p>
+    </footer>
+
+</body>
+</html>

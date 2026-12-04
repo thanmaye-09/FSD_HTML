@@ -1,0 +1,65 @@
+/*group of webpage*/
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+header{
+    background-color:bisque;
+    text-align: center;
+    padding: 20;
+}
+header h1{
+    margin: 0;
+   font-size: 24px;
+}
+nav{
+    background-color: #dbcbdd;
+    text-align: center;
+    padding: 12px;
+}
+nav a{
+    margin: 0 10px;
+    background-color: rgb(227, 149, 224);
+    text-decoration: underline;
+    font-size: 12px;
+}
+/* main content*/
+main{
+    padding: 15px;
+}
+/*about clg section*/
+section{
+    background-color: rgb(206, 240, 125);
+    padding: 15px;
+    margin-bottom: 5px;
+   
+}
+article{
+   background-color: rgb(206, 240, 125);
+    padding: 15px;
+    margin-bottom: 5px;
+   
+}
+aside{
+   background-color: rgb(206, 240, 125);
+    padding: 15px;
+    margin-bottom: 5px;
+    
+}
+h2{
+    font-size: 18px;
+    margin-top: 0;
+}
+p{
+    font-size: 12px;
+}
+footer{
+    background-color: rgb(178, 225, 167);
+    text-align: center;
+    padding: 10px;
+}
+footer p{
+    color: rgb(83, 43, 121);
+}
